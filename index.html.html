@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Siswa — Simpanan Chiller & Freezer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cocoa: {
+              50: '#FAF6F2',
+              100: '#F2E8DF',
+              200: '#E3CEBC',
+              300: '#CFAF93',
+              400: '#B88A65',
+              500: '#9E6B43',
+              600: '#825332',
+              700: '#673F25',
+              800: '#4E2F1C',
+              900: '#382114',
+              950: '#24140B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cocoa-50 text-cocoa-950 font-sans antialiased min-h-screen overflow-x-hidden">
+  <!-- Pengepala Utama -->
+  <header class="bg-gradient-to-br from-cocoa-900 via-cocoa-800 to-cocoa-700 text-cocoa-50 shadow-lg">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-8 space-y-4 sm:space-y-6">
+      <!-- Baris Atas: Logo (kiri) & Pautan Google Sheet (kanan) -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6">
+        <!-- Bingkai 1: Logo Dapur Siswa Madani @USIM (latar lutsinar) -->
+        <div class="w-full sm:w-64 rounded-2xl border border-cocoa-400/35 bg-cocoa-950/20 p-3 sm:p-4 flex items-center justify-center">
+          <svg
+            viewBox="0 0 640 280"
+            class="w-44 sm:w-full h-auto block"
+            role="img"
+            aria-label="Logo Dapur Siswa Madani @USIM - Inisiatif Hidangan Asas Siswa Negara"
+          >
+            <text
+              x="320"
+              y="112"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Inter, system-ui, sans-serif"
+              font-size="116"
+              font-weight="900"
+              letter-spacing="4"
+            >DAPUR</text>
+            <text
+              x="320"
+              y="174"
+              text-anchor="middle"
+              fill="#DFB33D"
+              font-family="Inter, system-ui, sans-serif"
+              font-size="56"
+              font-weight="800"
+              letter-spacing="2"
+            >SISWA MADANI</text>
+            <line x1="28" y1="210" x2="232" y2="210" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <text
+              x="320"
+              y="222"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Inter, system-ui, sans-serif"
+              font-size="36"
+              font-weight="800"
+              letter-spacing="1"
+            >@USIM</text>
+            <line x1="408" y1="210" x2="612" y2="210" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <text
+              x="320"
+              y="260"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="Inter, system-ui, sans-serif"
+              font-size="25"
+              font-weight="700"
+              font-style="italic"
+            >Inisiatif Hidangan Asas Siswa Negara</text>
+          </svg>
+        </div>
+
+        <!-- Bingkai 2: Pautan Google Sheet -->
+        <div class="w-full sm:w-auto rounded-2xl border border-cocoa-400/35 bg-cocoa-950/20 p-3 sm:p-4 flex items-center justify-center">
+          <button
+            id="btnOpenAppsScript"
+            type="button"
+            class="w-full sm:w-auto px-4 py-3 rounded-xl bg-cocoa-100 text-cocoa-900 hover:bg-white font-semibold text-sm shadow transition cursor-pointer"
+          >
+            Sambung Google Sheet
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Tajuk Borang (tengah) -->
+      <div class="rounded-2xl border border-cocoa-400/35 bg-cocoa-950/20 p-4 sm:p-6 text-center flex flex-col items-center">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-cocoa-950/50 text-cocoa-200 px-3 py-1 rounded-full">
+          Dapur Siswa • Pengurusan Peti Sejuk
+        </span>
+        <h1 class="mt-3 text-xl sm:text-3xl font-extrabold tracking-tight">
+          Borang Simpanan Chiller &amp; Freezer
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-base text-cocoa-200 max-w-2xl">
+          5 slot Freezer (F1–F5) &amp; 5 slot Chiller (C1–C5). Slot dilepaskan automatik selepas tamat hari ke-2.
+        </p>
+      </div>
+
+      <!-- Notis Wajib 2 Hari -->
+      <div class="rounded-2xl bg-amber-950/70 border border-amber-400/50 p-4 flex items-start gap-3">
+        <div class="shrink-0 w-9 h-9 rounded-xl bg-amber-400 text-cocoa-950 font-extrabold flex items-center justify-center text-lg">
+          !
+        </div>
+        <div class="text-sm leading-relaxed">
+          <p class="font-bold text-amber-200 uppercase tracking-wide">
+            Notis Penting: Had Maksimum Penyimpanan 2 Hari Sahaja (Kiraan Mengikut Hari)
+          </p>
+          <p class="text-cocoa-100 mt-0.5">
+            Tempoh simpanan dikira mengikut tarikh kalendar (tamat pada hari ke-2 sebelum jam 10:00 malam). Barang yang melebihi had 2 hari
+            <span class="font-bold underline decoration-amber-300">akan dibuang serta-merta</span>
+            tanpa notis lanjut. Selepas jam 10:00 malam hari ke-2, slot pada borang akan kembali tersedia secara automatik manakala rekod di Google Sheet kekal disimpan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kandungan Utama -->
+  <main class="w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6">
+    <!-- Ringkasan Status -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-cocoa-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-cocoa-600">Freezer Tersedia</p>
+        <p id="statFreezerAvail" class="mt-1 text-xl sm:text-2xl font-extrabold text-cocoa-900">0 / 5</p>
+        <p class="text-[11px] sm:text-xs text-cocoa-500 mt-0.5">5 partition (1 slot setiap satu)</p>
+      </div>
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-cocoa-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-cocoa-600">Chiller Tersedia</p>
+        <p id="statChillerAvail" class="mt-1 text-xl sm:text-2xl font-extrabold text-cocoa-900">0 / 5</p>
+        <p class="text-[11px] sm:text-xs text-cocoa-500 mt-0.5">5 partition (1 slot setiap satu)</p>
+      </div>
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-cocoa-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-cocoa-600">Simpanan Aktif</p>
+        <p id="statActiveCount" class="mt-1 text-xl sm:text-2xl font-extrabold text-cocoa-800">0</p>
+        <p class="text-[11px] sm:text-xs text-cocoa-500 mt-0.5">Dalam tempoh 2 hari kalendar</p>
+      </div>
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-cocoa-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-cocoa-600">Tamat Tempoh (Arkib)</p>
+        <p id="statExpiredCount" class="mt-1 text-xl sm:text-2xl font-extrabold text-cocoa-700">0</p>
+        <p class="text-[11px] sm:text-xs text-cocoa-500 mt-0.5">Slot auto-bebas, log kekal</p>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <!-- Lajur Kiri: Pemilihan Partition & Slot -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-cocoa-200 shadow-sm p-4 sm:p-6 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-cocoa-100">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-cocoa-900">1. Pilih Slot</h2>
+            <p class="text-xs sm:text-sm text-cocoa-600">
+              1 partition = 1 slot. Klik slot kosong untuk memilih.
+            </p>
+          </div>
+          <!-- Tab Unit -->
+          <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl bg-cocoa-100 p-1">
+            <button
+              id="tabFreezer"
+              type="button"
+              class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-cocoa-800 text-white shadow text-center"
+            >
+              Freezer (5)
+            </button>
+            <button
+              id="tabChiller"
+              type="button"
+              class="px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-cocoa-800 hover:bg-cocoa-200/70 text-center"
+            >
+              Chiller (5)
+            </button>
+          </div>
+        </div>
+
+        <!-- Petunjuk Warna -->
+        <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-cocoa-700">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-cocoa-50 border border-cocoa-300"></span> Tersedia
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-cocoa-700"></span> Dipilih
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-cocoa-200 border border-cocoa-300"></span> Digunakan (&lt; 2 hari)
+          </span>
+        </div>
+
+        <!-- Ringkasan Pantas Slot Tersedia (Freezer & Chiller) -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-cocoa-50 border border-cocoa-200 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-cocoa-700 w-24">Freezer kosong:</span>
+            <div id="availFreezerChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-cocoa-700 w-24">Chiller kosong:</span>
+            <div id="availChillerChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Senarai 5 Partition -->
+        <div id="partitionContainer" class="mt-4 space-y-3"></div>
+      </section>
+
+      <!-- Lajur Kanan: Borang Pendaftaran -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-cocoa-200 shadow-sm p-4 sm:p-6 min-w-0">
+        <h2 class="text-base sm:text-lg font-bold text-cocoa-900 pb-4 border-b border-cocoa-100">
+          2. Maklumat Penyimpan
+        </h2>
+
+        <form id="storageForm" class="mt-4 space-y-4" novalidate>
+          <!-- Slot Dipilih -->
+          <div>
+            <label for="selectedSlotDisplay" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+              Slot Yang Dipilih *
+            </label>
+            <input
+              id="selectedSlotDisplay"
+              type="text"
+              readonly
+              placeholder="Sila klik salah satu slot di sebelah"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cocoa-100 border border-cocoa-300 text-cocoa-900 font-semibold text-sm focus:outline-none"
+            />
+            <input id="selectedSlotCode" type="hidden" />
+          </div>
+
+          <!-- Nama Penuh -->
+          <div>
+            <label for="inputNama" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+              Nama Penuh *
+            </label>
+            <input
+              id="inputNama"
+              type="text"
+              required
+              placeholder="Contoh: Nur Aina Binti Zulkifli"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cocoa-50 border border-cocoa-300 text-cocoa-950 text-sm focus:outline-none focus:ring-2 focus:ring-cocoa-600"
+            />
+          </div>
+
+          <!-- No Telefon & No Matrik -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inputTelefon" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+                No. Telefon *
+              </label>
+              <input
+                id="inputTelefon"
+                type="tel"
+                required
+                placeholder="01X-XXXXXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cocoa-50 border border-cocoa-300 text-cocoa-950 text-sm focus:outline-none focus:ring-2 focus:ring-cocoa-600"
+              />
+            </div>
+            <div>
+              <label for="inputMatrik" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+                No. Matrik *
+              </label>
+              <input
+                id="inputMatrik"
+                type="text"
+                required
+                placeholder="Contoh: A23CS0194"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cocoa-50 border border-cocoa-300 text-cocoa-950 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-cocoa-600"
+              />
+            </div>
+          </div>
+
+          <!-- E-mel Pengguna (untuk peringatan tamat 2 hari) -->
+          <div>
+            <label for="inputEmail" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+              E-mel *
+            </label>
+            <input
+              id="inputEmail"
+              type="email"
+              required
+              placeholder="Contoh: nuraina.zulkifli@gmail.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cocoa-50 border border-cocoa-300 text-cocoa-950 text-sm focus:outline-none focus:ring-2 focus:ring-cocoa-600"
+            />
+          </div>
+
+          <!-- Fakulti -->
+          <div>
+            <label for="inputFakulti" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+              Fakulti *
+            </label>
+            <select
+              id="inputFakulti"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cocoa-50 border border-cocoa-300 text-cocoa-950 text-sm focus:outline-none focus:ring-2 focus:ring-cocoa-600"
+            >
+              <option value="">-- Pilih Fakulti (USIM) --</option>
+              <option value="Fakulti Pengajian Quran dan Sunnah (FPQS)">Fakulti Pengajian Quran dan Sunnah (FPQS)</option>
+              <option value="Fakulti Kepimpinan dan Pengurusan (FKP)">Fakulti Kepimpinan dan Pengurusan (FKP)</option>
+              <option value="Fakulti Syariah dan Undang-Undang (FSU)">Fakulti Syariah dan Undang-Undang (FSU)</option>
+              <option value="Fakulti Ekonomi dan Muamalat (FEM)">Fakulti Ekonomi dan Muamalat (FEM)</option>
+              <option value="Fakulti Sains dan Teknologi (FST)">Fakulti Sains dan Teknologi (FST)</option>
+              <option value="Fakulti Perubatan dan Sains Kesihatan (FPSK)">Fakulti Perubatan dan Sains Kesihatan (FPSK)</option>
+              <option value="Fakulti Pergigian (FPg)">Fakulti Pergigian (FPg)</option>
+              <option value="Fakulti Kejuruteraan dan Alam Bina (FKAB)">Fakulti Kejuruteraan dan Alam Bina (FKAB)</option>
+              <option value="Fakulti Pengajian Bahasa Utama (FPBU)">Fakulti Pengajian Bahasa Utama (FPBU)</option>
+              <option value="Pusat Tamhidi">Pusat Tamhidi</option>
+            </select>
+          </div>
+
+          <!-- Muat Naik Gambar -->
+          <div>
+            <label for="inputGambar" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+              Upload Gambar Selepas Letak Barang *
+            </label>
+            <label
+              for="inputGambar"
+              class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border-2 border-dashed border-cocoa-300 bg-cocoa-50 hover:bg-cocoa-100/70 transition cursor-pointer text-center"
+            >
+              <span class="text-sm font-semibold text-cocoa-800">Klik untuk ambil / pilih gambar</span>
+              <span class="text-xs text-cocoa-500">JPG, PNG atau WEBP (pastikan label &amp; posisi barang jelas)</span>
+              <input id="inputGambar" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+
+            <div id="imagePreviewWrap" class="hidden mt-3 relative">
+              <img
+                id="imagePreview"
+                alt="Pratonton gambar barang"
+                class="w-full h-44 object-cover rounded-xl border border-cocoa-200"
+              />
+              <button
+                id="btnClearImage"
+                type="button"
+                class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-cocoa-950/80 text-white text-xs font-semibold hover:bg-cocoa-950 cursor-pointer"
+              >
+                Tukar
+              </button>
+            </div>
+          </div>
+
+          <!-- Pengakuan 2 Hari -->
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-cocoa-100/80 border border-cocoa-200 cursor-pointer">
+            <input
+              id="inputAgree"
+              type="checkbox"
+              class="mt-0.5 w-4 h-4 accent-cocoa-800 rounded cursor-pointer"
+            />
+            <span class="text-xs text-cocoa-900 leading-relaxed">
+              Saya faham had maksimum penyimpanan ialah <strong>2 hari sahaja (kiraan mengikut hari kalendar, tamat sebelum 10:00 malam hari ke-2)</strong>. Barang yang melebihi tempoh ini <strong>akan dibuang serta-merta</strong>.
+            </span>
+          </label>
+
+          <!-- Status Penghantaran -->
+          <div id="formFeedback" class="hidden rounded-xl p-3 text-sm font-medium"></div>
+
+          <button
+            id="btnSubmit"
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-cocoa-800 hover:bg-cocoa-900 text-white font-bold text-sm shadow-md transition cursor-pointer"
+          >
+            Simpan &amp; Rekod ke Google Sheet
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Jadual Rekod (Menyerupai Data Google Sheet) -->
+    <section class="bg-white rounded-2xl border border-cocoa-200 shadow-sm p-4 sm:p-6 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-cocoa-100">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-cocoa-900">Rekod Simpanan (Arkib Google Sheet)</h2>
+          <p class="text-xs sm:text-sm text-cocoa-600">
+            Apabila melepasi 2 hari, slot pada borang dibuka semula tetapi baris rekod kekal di sini dan di Google Sheet.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <select
+            id="filterStatus"
+            class="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl bg-cocoa-50 border border-cocoa-300 text-xs font-semibold text-cocoa-900"
+          >
+            <option value="ALL">Semua Rekod</option>
+            <option value="AKTIF">Aktif Sahaja</option>
+            <option value="TAMAT">Tamat Tempoh (&gt; 2 Hari)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Paparan Kad Responsif untuk Telefon Pintar (< md) -->
+      <div id="recordsMobileList" class="mt-4 space-y-3 md:hidden"></div>
+
+      <!-- Paparan Jadual untuk Tablet & Desktop (>= md) -->
+      <div class="hidden md:block mt-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-cocoa-200 text-xs font-bold uppercase tracking-wide text-cocoa-600 bg-cocoa-50">
+              <th class="py-3 px-3 rounded-tl-xl">Slot</th>
+              <th class="py-3 px-3">Nama &amp; Matrik</th>
+              <th class="py-3 px-3">Telefon &amp; E-mel</th>
+              <th class="py-3 px-3">Fakulti</th>
+              <th class="py-3 px-3">Masuk → Tamat (2 Hari)</th>
+              <th class="py-3 px-3">Status Slot</th>
+              <th class="py-3 px-3">Gambar</th>
+              <th class="py-3 px-3 rounded-tr-xl">Peringatan E-mel</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody" class="divide-y divide-cocoa-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Panduan & Kod Google Apps Script -->
+  <div
+    id="appsScriptModal"
+    class="hidden fixed inset-0 z-50 bg-cocoa-950/70 backdrop-blur-xs p-4 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-cocoa-200 shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4 border-b border-cocoa-100 pb-3">
+        <div>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-cocoa-900">
+            Sambungan Google Sheet (Kekal Rekod + Auto-Bebas 2 Hari)
+          </h3>
+          <p class="text-xs text-cocoa-600 mt-0.5">
+            Tampal URL Web App Google Apps Script di bawah supaya setiap borang terus masuk ke Google Sheet.
+          </p>
+        </div>
+        <button
+          id="btnCloseModal"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-cocoa-100 hover:bg-cocoa-200 text-cocoa-900 text-xs font-bold cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+
+      <div>
+        <label for="inputWebhookUrl" class="block text-xs font-bold uppercase tracking-wide text-cocoa-700 mb-1.5">
+          URL Web App Google Apps Script
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="inputWebhookUrl"
+            type="url"
+            placeholder="https://script.google.com/macros/s/XXXX/exec"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-cocoa-50 border border-cocoa-300 text-sm text-cocoa-950 focus:outline-none focus:ring-2 focus:ring-cocoa-600"
+          />
+          <button
+            id="btnSaveWebhook"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-cocoa-800 hover:bg-cocoa-900 text-white text-sm font-bold cursor-pointer"
+          >
+            Guna URL
+          </button>
+        </div>
+        <p id="webhookStatus" class="text-xs text-cocoa-600 mt-1.5">
+          Mod semasa: Simulasi sesi (tambah URL Web App untuk hantar terus ke Google Sheet).
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-bold uppercase tracking-wide text-cocoa-700">
+            Kod Apps Script (Extensions → Apps Script)
+          </p>
+          <button
+            id="btnCopyScript"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-cocoa-200 hover:bg-cocoa-300 text-cocoa-950 text-xs font-bold cursor-pointer"
+          >
+            Salin Kod
+          </button>
+        </div>
+        <pre id="appsScriptCode" class="p-3.5 rounded-xl bg-cocoa-950 text-cocoa-100 text-xs overflow-x-auto leading-relaxed">const SHEET_NAME = 'Rekod_Simpanan';
+const FOLDER_NAME = 'Gambar_Dapur_Siswa';
+const MAX_DAYS = 2; // Kiraan mengikut hari kalendar (tamat sebelum 10:00 malam hari ke-2)
+const SENDER_EMAIL = 'dapursiswakitm@gmail.com';
+// Deploy &amp; jalankan trigger di bawah akaun dapursiswakitm@gmail.com
+// supaya MailApp menghantar terus daripada dapursiswakitm@gmail.com.
+
+function computeExpiryByCalendarDay_(startDate) {
+  const d = new Date(startDate);
+  // Hari ke-1 = hari daftar, Hari ke-2 = esoknya (tamat sebelum 10:00 malam / 22:00:00)
+  d.setDate(d.getDate() + (MAX_DAYS - 1));
+  d.setHours(22, 0, 0, 0);
+  return d;
+}
+
+function doGet() {
+  const sheet = getOrCreateSheet_();
+  const rows = sheet.getDataRange().getValues();
+  const now = Date.now();
+  const records = [];
+
+  for (let i = 1; i &lt; rows.length; i++) {
+    const r = rows[i];
+    const expiresAt = new Date(r[8]).getTime();
+    const status = now &gt; expiresAt ? 'TAMAT_BOLEH_BUANG' : 'AKTIF';
+    if (r[9] !== status) {
+      sheet.getRange(i + 1, 10).setValue(status); // Data kekal, status sahaja dikemas kini
+    }
+    records.push({
+      id: r[0], nama: r[1], telefon: r[2], email: r[3], matrik: r[4],
+      fakulti: r[5], slotCode: r[6], createdAt: r[7],
+      expiresAt: r[8], status: status, imageUrl: r[10],
+      emailSentAt: r[11] || ''
+    });
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ records }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const sheet = getOrCreateSheet_();
+  const now = new Date();
+  const expires = computeExpiryByCalendarDay_(now);
+  const imageUrl = saveImage_(data.imageBase64, data.slotCode, data.matrik);
+
+  sheet.appendRow([
+    Utilities.getUuid(), data.nama, data.telefon, data.email, data.matrik,
+    data.fakulti, data.slotCode, now.toISOString(),
+    expires.toISOString(), 'AKTIF', imageUrl, ''
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, imageUrl }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Jalankan sekali (guna akaun dapursiswakitm@gmail.com) untuk semakan automatik setiap 15 minit
+function setupAutoEmailTrigger() {
+  const fn = 'checkExpiredAndNotifyEmail';
+  const exists = ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === fn;
+  });
+  if (!exists) {
+    ScriptApp.newTrigger(fn).timeBased().everyMinutes(15).create();
+  }
+}
+
+function checkExpiredAndNotifyEmail() {
+  const sheet = getOrCreateSheet_();
+  const rows = sheet.getDataRange().getValues();
+  const now = Date.now();
+
+  for (let i = 1; i &lt; rows.length; i++) {
+    const r = rows[i];
+    const expiresAt = new Date(r[8]).getTime();
+    const emailSentAt = r[11];
+    const recipient = String(r[3] || '').trim();
+    if (now &gt; expiresAt &amp;&amp; !emailSentAt &amp;&amp; recipient) {
+      sheet.getRange(i + 1, 10).setValue('TAMAT_BOLEH_BUANG');
+      const subject = '[Dapur Siswa] Tempoh Simpanan 2 Hari Tamat — Slot ' + r[6];
+      const body =
+        'Assalamualaikum ' + r[1] + ' (' + r[4] + '),\n\n' +
+        'Tempoh simpanan maksimum 2 hari (kiraan mengikut hari kalendar) di Chiller/Freezer Dapur Siswa untuk slot ' + r[6] + ' telah tamat.\n' +
+        'Slot dibuka semula secara automatik dan barang melebihi had masa akan dibuang serta-merta.\n\n' +
+        'Terima kasih,\nDapur Siswa Madani @USIM (' + SENDER_EMAIL + ')';
+      MailApp.sendEmail({
+        to: recipient,
+        replyTo: SENDER_EMAIL,
+        name: 'Dapur Siswa Madani @USIM',
+        subject: subject,
+        body: body
+      });
+      sheet.getRange(i + 1, 12).setValue(new Date().toISOString());
+    }
+  }
+}
+
+function getOrCreateSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow([
+      'ID', 'Nama', 'No Telefon', 'E-mel', 'No Matrik', 'Fakulti',
+      'Slot', 'Masa Masuk', 'Tamat 2 Hari', 'Status', 'Link Gambar', 'E-mel Dihantar'
+    ]);
+  }
+  return sheet;
+}
+
+function saveImage_(dataUrl, slotCode, matrik) {
+  if (!dataUrl || dataUrl.indexOf(',') === -1) return '';
+  const parts = dataUrl.split(',');
+  const mime = parts[0].match(/:(.*?);/)[1];
+  const bytes = Utilities.base64Decode(parts[1]);
+  const blob = Utilities.newBlob(bytes, mime, slotCode + '_' + matrik + '_' + Date.now());
+  const folders = DriveApp.getFoldersByName(FOLDER_NAME);
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
+  const file = folder.createFile(blob);
+  return file.getUrl();
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pratonton Gambar -->
+  <div
+    id="photoModal"
+    class="hidden fixed inset-0 z-50 bg-cocoa-950/75 p-4 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden border border-cocoa-200 shadow-2xl">
+      <div class="px-4 py-3 bg-cocoa-900 text-cocoa-50 flex items-center justify-between">
+        <p id="photoModalCaption" class="text-sm font-bold"></p>
+        <button
+          id="btnClosePhotoModal"
+          type="button"
+          class="px-2.5 py-1 rounded-lg bg-cocoa-700 hover:bg-cocoa-600 text-xs font-bold cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+      <img id="photoModalImg" alt="Gambar simpanan" class="w-full max-h-[70vh] object-contain bg-cocoa-50" />
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Konfigurasi Struktur Peti Sejuk:
+    // 5 partition Freezer (F1–F5) & 5 partition Chiller (C1–C5).
+    // Tiada sub-bahagian: 1 partition = 1 slot.
+    // Had maksimum 2 hari dikira mengikut hari kalendar (tamat sebelum 10:00 malam hari ke-2).
+    // =========================================================================
+    const MAX_DAYS = 2;
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+    function computeExpiryByCalendarDay(startMs) {
+      const d = new Date(startMs);
+      // Hari ke-1 = hari daftar, Hari ke-2 = esoknya (tamat sebelum 10:00 malam / 22:00:00)
+      d.setDate(d.getDate() + (MAX_DAYS - 1));
+      d.setHours(22, 0, 0, 0);
+      return d;
+    }
+
+    const UNITS = {
+      FREEZER: {
+        label: 'Freezer',
+        slots: [
+          { code: 'F1' },
+          { code: 'F2' },
+          { code: 'F3' },
+          { code: 'F4' },
+          { code: 'F5' },
+        ],
+      },
+      CHILLER: {
+        label: 'Chiller',
+        slots: [
+          { code: 'C1' },
+          { code: 'C2' },
+          { code: 'C3' },
+          { code: 'C4' },
+          { code: 'C5' },
+        ],
+      },
+    };
+
+    const STORAGE_KEY = 'dapur_siswa_storage_v3';
+    const WEBHOOK_KEY = 'dapur_siswa_webhook_v1';
+
+    const state = {
+      activeUnit: 'FREEZER',
+      selectedSlot: '',
+      imageDataUrl: '',
+      webhookUrl: localStorage.getItem(WEBHOOK_KEY) || '',
+      records: loadInitialRecords(),
+    };
+
+    function loadInitialRecords() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (err) {
+        console.error('Gagal membaca simpanan tempatan:', err);
+      }
+
+      const now = Date.now();
+      const todayStart = new Date(now);
+      todayStart.setHours(9, 30, 0, 0);
+
+      const twoDaysAgoStart = new Date(now - 2 * ONE_DAY_MS);
+      twoDaysAgoStart.setHours(10, 15, 0, 0);
+
+      return [
+        {
+          id: 'seed-1',
+          nama: 'Muhammad Danial Hakim',
+          telefon: '013-7482910',
+          email: 'danial.hakim@gmail.com',
+          matrik: '1221408',
+          fakulti: 'Fakulti Kejuruteraan dan Alam Bina (FKAB)',
+          slotCode: 'F1',
+          createdAt: todayStart.toISOString(),
+          expiresAt: computeExpiryByCalendarDay(todayStart.getTime()).toISOString(),
+          imageUrl: 'https://placehold.co/600x400/673F25/FAF6F2?text=F1',
+        },
+        {
+          id: 'seed-2',
+          nama: 'Siti Hajar Binti Roslan',
+          telefon: '019-5528140',
+          email: 'sitihajar.roslan@gmail.com',
+          matrik: '1230892',
+          fakulti: 'Fakulti Sains dan Teknologi (FST)',
+          slotCode: 'C2',
+          createdAt: twoDaysAgoStart.toISOString(),
+          expiresAt: computeExpiryByCalendarDay(twoDaysAgoStart.getTime()).toISOString(),
+          imageUrl: 'https://placehold.co/600x400/825332/FAF6F2?text=C2',
+        },
+      ];
+    }
+
+    function saveRecordsLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+      } catch (err) {
+        console.warn('Simpanan tempatan penuh:', err);
+      }
+    }
+
+    function isRecordActive(rec) {
+      return Date.now() <= new Date(rec.expiresAt).getTime();
+    }
+
+    function getActiveSlotMap() {
+      const map = new Map();
+      for (const rec of state.records) {
+        if (isRecordActive(rec)) {
+          map.set(rec.slotCode, rec);
+        }
+      }
+      return map;
+    }
+
+    function formatDateOnly(isoStr) {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '-';
+      return d.toLocaleDateString('ms-MY', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+    }
+
+    function formatDateTime(isoStr) {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '-';
+      return d.toLocaleString('ms-MY', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function formatRemaining(expiresIso) {
+      const now = Date.now();
+      const exp = new Date(expiresIso).getTime();
+      if (now > exp) return 'Tamat tempoh';
+
+      const todayMidnight = new Date(now);
+      todayMidnight.setHours(0, 0, 0, 0);
+      const expMidnight = new Date(exp);
+      expMidnight.setHours(0, 0, 0, 0);
+
+      const daysLeft = Math.round((expMidnight.getTime() - todayMidnight.getTime()) / ONE_DAY_MS);
+      if (daysLeft === 0) return 'Hari terakhir (sblm 10:00 mlm)';
+      if (daysLeft === 1) return 'Esok hari terakhir (sblm 10:00 mlm)';
+      return `Baki ${daysLeft + 1} hari`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showFeedback(message, type = 'success') {
+      const box = document.getElementById('formFeedback');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-red-50', 'text-red-900', 'border-red-300');
+      box.classList.add('border');
+      if (type === 'error') {
+        box.classList.add('bg-red-50', 'text-red-900', 'border-red-300');
+      } else {
+        box.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+      }
+      box.textContent = message;
+    }
+
+    function selectSlot(code) {
+      const activeMap = getActiveSlotMap();
+      if (activeMap.has(code)) return;
+      state.selectedSlot = code;
+      state.activeUnit = code.startsWith('F') ? 'FREEZER' : 'CHILLER';
+      document.getElementById('selectedSlotCode').value = code;
+      document.getElementById('selectedSlotDisplay').value = `${code} (${state.activeUnit === 'FREEZER' ? 'Freezer' : 'Chiller'})`;
+      renderAll();
+    }
+
+    function renderStats() {
+      const activeMap = getActiveSlotMap();
+      const freezerUsed = UNITS.FREEZER.slots.filter((s) => activeMap.has(s.code)).length;
+      const chillerUsed = UNITS.CHILLER.slots.filter((s) => activeMap.has(s.code)).length;
+      const activeCount = activeMap.size;
+      const expiredCount = Math.max(0, state.records.length - activeCount);
+
+      document.getElementById('statFreezerAvail').textContent = `${5 - freezerUsed} / 5`;
+      document.getElementById('statChillerAvail').textContent = `${5 - chillerUsed} / 5`;
+      document.getElementById('statActiveCount').textContent = String(activeCount);
+      document.getElementById('statExpiredCount').textContent = String(expiredCount);
+    }
+
+    function renderAvailableChips() {
+      const activeMap = getActiveSlotMap();
+      const freezerWrap = document.getElementById('availFreezerChips');
+      const chillerWrap = document.getElementById('availChillerChips');
+      freezerWrap.innerHTML = '';
+      chillerWrap.innerHTML = '';
+
+      const renderChipGroup = (slots, container) => {
+        const freeSlots = slots.filter((s) => !activeMap.has(s.code));
+        if (freeSlots.length === 0) {
+          container.innerHTML = '<span class="text-xs text-cocoa-500 italic">Penuh buat sementara</span>';
+          return;
+        }
+        for (const s of freeSlots) {
+          const isSelected = state.selectedSlot === s.code;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = s.code;
+          btn.className = isSelected
+            ? 'px-2.5 py-1 rounded-lg bg-cocoa-800 text-white text-xs font-bold shadow cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg bg-white hover:bg-cocoa-100 text-cocoa-900 border border-cocoa-300 text-xs font-bold transition cursor-pointer';
+          btn.addEventListener('click', () => selectSlot(s.code));
+          container.appendChild(btn);
+        }
+      };
+
+      renderChipGroup(UNITS.FREEZER.slots, freezerWrap);
+      renderChipGroup(UNITS.CHILLER.slots, chillerWrap);
+    }
+
+    function renderPartitions() {
+      const activeMap = getActiveSlotMap();
+      const unitObj = UNITS[state.activeUnit];
+      const container = document.getElementById('partitionContainer');
+      container.innerHTML = '';
+
+      const tabFreezer = document.getElementById('tabFreezer');
+      const tabChiller = document.getElementById('tabChiller');
+      if (state.activeUnit === 'FREEZER') {
+        tabFreezer.className = 'px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-cocoa-800 text-white shadow text-center';
+        tabChiller.className = 'px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-cocoa-800 hover:bg-cocoa-200/70 text-center';
+      } else {
+        tabChiller.className = 'px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-cocoa-800 text-white shadow text-center';
+        tabFreezer.className = 'px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer text-cocoa-800 hover:bg-cocoa-200/70 text-center';
+      }
+
+      if (state.selectedSlot && activeMap.has(state.selectedSlot)) {
+        state.selectedSlot = '';
+        document.getElementById('selectedSlotCode').value = '';
+        document.getElementById('selectedSlotDisplay').value = '';
+      }
+
+      for (const slot of unitObj.slots) {
+        const occupied = activeMap.get(slot.code);
+        const isSelected = state.selectedSlot === slot.code;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = Boolean(occupied);
+
+        if (occupied) {
+          btn.className =
+            'w-full text-left p-4 rounded-2xl bg-cocoa-200/80 border border-cocoa-300 text-cocoa-700 cursor-not-allowed flex items-center justify-between gap-3';
+          btn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-cocoa-300 text-cocoa-900 font-extrabold text-sm">${escapeHtml(slot.code)}</span>
+              <div>
+                <p class="text-sm font-bold text-cocoa-900">${escapeHtml(occupied.nama)} (${escapeHtml(occupied.matrik)})</p>
+                <p class="text-xs text-cocoa-600">Digunakan • ${formatRemaining(occupied.expiresAt)}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-cocoa-300/80 text-cocoa-900 text-xs font-bold shrink-0">Penuh</span>
+          `;
+        } else if (isSelected) {
+          btn.className =
+            'w-full text-left p-4 rounded-2xl bg-cocoa-800 border-2 border-cocoa-950 text-white shadow-md cursor-pointer flex items-center justify-between gap-3 transition';
+          btn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-cocoa-950 text-cocoa-100 font-extrabold text-sm">${escapeHtml(slot.code)}</span>
+              <div>
+                <p class="text-sm font-bold">Slot Dipilih</p>
+                <p class="text-xs text-cocoa-200">Tersedia untuk simpanan maksimum 2 hari</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cocoa-100 text-cocoa-950 text-xs font-extrabold shrink-0">Dipilih</span>
+          `;
+        } else {
+          btn.className =
+            'w-full text-left p-4 rounded-2xl bg-cocoa-50 hover:bg-cocoa-100 border border-cocoa-300 text-cocoa-950 cursor-pointer flex items-center justify-between gap-3 transition';
+          btn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-cocoa-200 text-cocoa-900 font-extrabold text-sm">${escapeHtml(slot.code)}</span>
+              <div>
+                <p class="text-sm font-bold text-cocoa-900">Tersedia</p>
+                <p class="text-xs text-cocoa-600">Klik untuk pilih slot ${escapeHtml(slot.code)}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white border border-cocoa-300 text-cocoa-800 text-xs font-bold shrink-0">Pilih</span>
+          `;
+          btn.addEventListener('click', () => selectSlot(slot.code));
+        }
+
+        container.appendChild(btn);
+      }
+    }
+
+    function renderRecordsTable() {
+      const filter = document.getElementById('filterStatus').value;
+      const tbody = document.getElementById('recordsTableBody');
+      const mobileList = document.getElementById('recordsMobileList');
+      tbody.innerHTML = '';
+      mobileList.innerHTML = '';
+
+      const sorted = [...state.records].sort(
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+
+      const filtered = sorted.filter((rec) => {
+        const active = isRecordActive(rec);
+        if (filter === 'AKTIF') return active;
+        if (filter === 'TAMAT') return !active;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-6 px-3 text-center text-sm text-cocoa-500">
+              Tiada rekod ditemui untuk penapis ini.
+            </td>
+          </tr>
+        `;
+        mobileList.innerHTML = `
+          <div class="py-6 px-3 text-center text-sm text-cocoa-500 rounded-2xl bg-cocoa-50 border border-cocoa-200">
+            Tiada rekod ditemui untuk penapis ini.
+          </div>
+        `;
+        return;
+      }
+
+      for (const rec of filtered) {
+        const active = isRecordActive(rec);
+        const emailLabel = active
+          ? `Dijadualkan (${formatDateOnly(rec.expiresAt)})`
+          : rec.emailSentAt
+            ? `Dihantar (${formatDateTime(rec.emailSentAt)})`
+            : 'Auto-emel (dapursiswakitm@gmail.com)';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-cocoa-50/80';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-extrabold text-cocoa-900">${escapeHtml(rec.slotCode)}</td>
+          <td class="py-3 px-3">
+            <p class="font-semibold text-cocoa-950">${escapeHtml(rec.nama)}</p>
+            <p class="text-xs text-cocoa-600">${escapeHtml(rec.matrik)}</p>
+          </td>
+          <td class="py-3 px-3">
+            <p class="text-cocoa-800">${escapeHtml(rec.telefon)}</p>
+            <p class="text-xs text-cocoa-600 break-all">${escapeHtml(rec.email || '-')}</p>
+          </td>
+          <td class="py-3 px-3 text-cocoa-800">${escapeHtml(rec.fakulti)}</td>
+          <td class="py-3 px-3 text-xs text-cocoa-700">
+            <div>Masuk: ${formatDateOnly(rec.createdAt)}</div>
+            <div class="font-semibold">Tamat: ${formatDateOnly(rec.expiresAt)} (sblm 10:00 mlm)</div>
+          </td>
+          <td class="py-3 px-3">
+            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold ${
+              active
+                ? 'bg-cocoa-800 text-cocoa-50'
+                : 'bg-amber-100 text-amber-900 border border-amber-300'
+            }">
+              ${active ? formatRemaining(rec.expiresAt) : 'Slot Bebas • Boleh Buang'}
+            </span>
+          </td>
+          <td class="py-3 px-3">
+            <button
+              type="button"
+              data-photo-url="${escapeHtml(rec.imageUrl)}"
+              data-photo-caption="${escapeHtml(rec.slotCode)} • ${escapeHtml(rec.nama)}"
+              class="px-2.5 py-1 rounded-lg bg-cocoa-100 hover:bg-cocoa-200 text-cocoa-900 text-xs font-bold cursor-pointer"
+            >
+              Lihat
+            </button>
+          </td>
+          <td class="py-3 px-3 text-xs font-semibold ${
+            active ? 'text-cocoa-500' : rec.emailSentAt ? 'text-emerald-800' : 'text-amber-900'
+          }">${escapeHtml(emailLabel)}</td>
+        `;
+        tbody.appendChild(tr);
+
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl border border-cocoa-200 bg-cocoa-50/70 p-3.5 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-cocoa-900 text-cocoa-50 font-extrabold text-xs">
+                ${escapeHtml(rec.slotCode)}
+              </span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-cocoa-950 truncate">${escapeHtml(rec.nama)}</p>
+                <p class="text-xs text-cocoa-600">${escapeHtml(rec.matrik)} • ${escapeHtml(rec.telefon)}</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold ${
+              active
+                ? 'bg-cocoa-800 text-cocoa-50'
+                : 'bg-amber-100 text-amber-900 border border-amber-300'
+            }">
+              ${active ? formatRemaining(rec.expiresAt) : 'Slot Bebas'}
+            </span>
+          </div>
+          <div class="text-xs text-cocoa-700 space-y-1">
+            <p class="break-words"><span class="font-semibold text-cocoa-900">Fakulti:</span> ${escapeHtml(rec.fakulti)}</p>
+            <p class="break-all"><span class="font-semibold text-cocoa-900">E-mel:</span> ${escapeHtml(rec.email || '-')}</p>
+            <p><span class="font-semibold text-cocoa-900">Tempoh:</span> ${formatDateOnly(rec.createdAt)} → ${formatDateOnly(rec.expiresAt)} (sblm 10:00 mlm)</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-cocoa-200/80">
+            <span class="text-[11px] font-semibold ${
+              active ? 'text-cocoa-600' : rec.emailSentAt ? 'text-emerald-800' : 'text-amber-900'
+            }">${escapeHtml(emailLabel)}</span>
+            <button
+              type="button"
+              data-photo-url="${escapeHtml(rec.imageUrl)}"
+              data-photo-caption="${escapeHtml(rec.slotCode)} • ${escapeHtml(rec.nama)}"
+              class="shrink-0 px-3 py-1.5 rounded-lg bg-cocoa-200 hover:bg-cocoa-300 text-cocoa-950 text-xs font-bold cursor-pointer"
+            >
+              Lihat Gambar
+            </button>
+          </div>
+        `;
+        mobileList.appendChild(card);
+      }
+
+      document.querySelectorAll('#recordsTableBody [data-photo-url], #recordsMobileList [data-photo-url]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('photoModalImg').src = btn.getAttribute('data-photo-url');
+          document.getElementById('photoModalCaption').textContent = btn.getAttribute('data-photo-caption');
+          document.getElementById('photoModal').classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderAvailableChips();
+      renderPartitions();
+      renderRecordsTable();
+    }
+
+    function updateWebhookStatus() {
+      const input = document.getElementById('inputWebhookUrl');
+      const status = document.getElementById('webhookStatus');
+      input.value = state.webhookUrl;
+      if (state.webhookUrl) {
+        status.textContent = 'Mod semasa: Bersambung ke Google Apps Script Web App.';
+      } else {
+        status.textContent = 'Mod semasa: Simulasi tempatan (tambah URL Web App untuk hantar terus ke Google Sheet).';
+      }
+    }
+
+    async function syncFromSheet() {
+      if (!state.webhookUrl) return;
+      try {
+        const res = await fetch(state.webhookUrl);
+        const data = await res.json();
+        if (data && Array.isArray(data.records)) {
+          state.records = data.records;
+          saveRecordsLocal();
+          renderAll();
+        }
+      } catch (err) {
+        console.warn('Tidak dapat menyegerak dari Google Sheet:', err);
+      }
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Event Listeners UI
+    document.getElementById('tabFreezer').addEventListener('click', () => {
+      state.activeUnit = 'FREEZER';
+      renderPartitions();
+    });
+
+    document.getElementById('tabChiller').addEventListener('click', () => {
+      state.activeUnit = 'CHILLER';
+      renderPartitions();
+    });
+
+    document.getElementById('filterStatus').addEventListener('change', renderRecordsTable);
+
+    document.getElementById('inputGambar').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        state.imageDataUrl = await compressImageToDataUrl(file);
+        document.getElementById('imagePreview').src = state.imageDataUrl;
+        document.getElementById('imagePreviewWrap').classList.remove('hidden');
+      } catch (err) {
+        showFeedback('Gagal memproses gambar. Sila cuba fail lain.', 'error');
+      }
+    });
+
+    document.getElementById('btnClearImage').addEventListener('click', () => {
+      state.imageDataUrl = '';
+      document.getElementById('inputGambar').value = '';
+      document.getElementById('imagePreviewWrap').classList.add('hidden');
+    });
+
+    document.getElementById('storageForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const slotCode = document.getElementById('selectedSlotCode').value.trim();
+      const nama = document.getElementById('inputNama').value.trim();
+      const telefon = document.getElementById('inputTelefon').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const matrik = document.getElementById('inputMatrik').value.trim().toUpperCase();
+      const fakulti = document.getElementById('inputFakulti').value;
+      const agreed = document.getElementById('inputAgree').checked;
+
+      if (!slotCode) return showFeedback('Sila pilih satu slot kosong terlebih dahulu.', 'error');
+      if (getActiveSlotMap().has(slotCode)) {
+        return showFeedback(`Slot ${slotCode} sedang digunakan.`, 'error');
+      }
+      if (!nama || !telefon || !email || !matrik || !fakulti) {
+        return showFeedback('Sila lengkapkan nama, no. telefon, e-mel, no. matrik dan fakulti.', 'error');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showFeedback('Sila masukkan alamat e-mel yang sah.', 'error');
+      }
+      if (!state.imageDataUrl) {
+        return showFeedback('Sila muat naik gambar selepas meletakkan barang.', 'error');
+      }
+      if (!agreed) {
+        return showFeedback('Sila tandakan pengakuan had penyimpanan 2 hari.', 'error');
+      }
+
+      const now = Date.now();
+      const expiresDate = computeExpiryByCalendarDay(now);
+      const newRecord = {
+        id: `rec-${Date.now()}`,
+        nama,
+        telefon,
+        email,
+        matrik,
+        fakulti,
+        slotCode,
+        createdAt: new Date(now).toISOString(),
+        expiresAt: expiresDate.toISOString(),
+        imageUrl: state.imageDataUrl,
+      };
+
+      const btnSubmit = document.getElementById('btnSubmit');
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Menyimpan...';
+
+      try {
+        if (state.webhookUrl) {
+          await fetch(state.webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              nama,
+              telefon,
+              email,
+              matrik,
+              fakulti,
+              slotCode,
+              imageBase64: state.imageDataUrl,
+            }),
+          });
+        }
+
+        state.records.push(newRecord);
+        saveRecordsLocal();
+
+        state.selectedSlot = '';
+        state.imageDataUrl = '';
+        document.getElementById('storageForm').reset();
+        document.getElementById('selectedSlotCode').value = '';
+        document.getElementById('selectedSlotDisplay').value = '';
+        document.getElementById('imagePreviewWrap').classList.add('hidden');
+
+        renderAll();
+        showFeedback(
+          `Berjaya! Slot ${slotCode} direkodkan. Sila ambil barang sebelum ${formatDateOnly(newRecord.expiresAt)}, jam 10:00 malam.`,
+          'success'
+        );
+      } catch (err) {
+        showFeedback('Ralat semasa menghantar rekod. Sila cuba lagi.', 'error');
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Simpan & Rekod ke Google Sheet';
+      }
+    });
+
+    document.getElementById('btnOpenAppsScript').addEventListener('click', () => {
+      updateWebhookStatus();
+      document.getElementById('appsScriptModal').classList.remove('hidden');
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      document.getElementById('appsScriptModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnSaveWebhook').addEventListener('click', () => {
+      state.webhookUrl = document.getElementById('inputWebhookUrl').value.trim();
+      localStorage.setItem(WEBHOOK_KEY, state.webhookUrl);
+      updateWebhookStatus();
+      syncFromSheet();
+    });
+
+    document.getElementById('btnCopyScript').addEventListener('click', () => {
+      const code = document.getElementById('appsScriptCode').textContent || '';
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('btnCopyScript').textContent = 'Disalin';
+      setTimeout(() => {
+        document.getElementById('btnCopyScript').textContent = 'Salin Kod';
+      }, 1500);
+    });
+
+    document.getElementById('btnClosePhotoModal').addEventListener('click', () => {
+      document.getElementById('photoModal').classList.add('hidden');
+    });
+
+    updateWebhookStatus();
+    renderAll();
+    syncFromSheet();
+    setInterval(renderAll, 60 * 1000);
+  </script>
+</body>
+</html>
